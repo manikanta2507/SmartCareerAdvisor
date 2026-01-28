@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | Smart Career Advisor</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+        }
+
+        .logout {
+            text-decoration: none;
+            color: #ffd369;
+            font-weight: 600;
+        }
+
+        /* STAT CARD */
+        .stat-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(14px);
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+        }
+
+        .stat-card h2 {
+            font-size: 20px;
+            color: #ffd369;
+        }
+
+        .stat-card h1 {
+            font-size: 42px;
+            margin: 10px 0 0;
+        }
+
+        /* USER GRID */
+        .user-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .user-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(14px);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .user-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .user-card h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #ffd369;
+        }
+
+        .user-card p {
+            margin: 6px 0;
+            font-size: 14px;
+        }
+
+        .delete-btn {
+            margin-top: 12px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: none;
+            background: crimson;
+            color: #fff;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .admin-badge {
+            color: #00ffcc;
+            font-weight: 600;
+        }
+
+        @media(max-width: 768px){
+            .header {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1><i class="fa-solid fa-shield-halved"></i> Admin Dashboard</h1>
+        <a href="/logout" class="logout">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+    </div>
+
+    <!-- USER COUNT -->
+    <div class="stat-card">
+        <h2>Total Users</h2>
+        <h1>{{ user_count }}</h1>
+    </div>
+
+    <!-- USERS -->
+    <div class="user-grid">
+        {% for u, role in users %}
+        <div class="user-card">
+            <h3>{{ u }}</h3>
+            <p>
+                Role:
+                {% if role == 'admin' %}
+                    <span class="admin-badge">ADMIN</span>
+                {% else %}
+                    {{ role }}
+                {% endif %}
+            </p>
+
+            {% if u != "admin" %}
+            <form method="POST" action="/delete_user/{{ u }}">
+                <button class="delete-btn">
+                    <i class="fa-solid fa-trash"></i> Delete
+                </button>
+            </form>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Career Advisor</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="card">
+
+    <!-- 🔝 TOP ACTIONS -->
+    <div class="top-actions">
+        <div class="left-actions">
+
+            <!-- Logout -->
+            <a href="{{ url_for('logout') }}" class="logout-btn" title="Logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+
+            <!-- Profile -->
+            <a href="{{ url_for('profile') }}" class="profile-btn" title="Profile">
+                <i class="fa-solid fa-user"></i>
+            </a>
+
+            <!-- Admin (only admin user) -->
+            {% if session.get("role") == "admin" %}
+            <a href="{{ url_for('admin') }}" class="profile-btn" title="Admin Dashboard">
+                <i class="fa-solid fa-shield-halved"></i>
+            </a>
+            {% endif %}
+
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" onclick="toggleTheme()" title="Theme">
+            🌙
+        </button>
+    </div>
+
+    <!-- 🔰 HEADER -->
+    <h1>
+        <i class="fa-solid fa-briefcase"></i> Smart Career Advisor
+    </h1>
+
+    <p class="subtitle">
+        Welcome, <strong>{{ user }}</strong> 👋 <br>
+        Find the best career based on your skills & interests
+    </p>
+
+    <!-- 📋 FORM -->
+    <form method="POST" action="{{ url_for('predict') }}">
+        <div class="form-grid">
+
+            <div>
+                <label><i class="fa-solid fa-graduation-cap"></i> Education</label>
+                <select name="education" required>
+                    <option value="">-- Select --</option>
+                    <option>Intermediate</option>
+                    <option>Diploma</option>
+                    <option>Degree</option>
+                    <option>BTech</option>
+                    <option>MCA</option>
+                    <option>MSc</option>
+                </select>
+            </div>
+
+            <div>
+                <label><i class="fa-solid fa-code"></i> Python</label>
+                <select name="python" required>
+                    <option value="">-- Select --</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                </select>
+            </div>
+
+            <div>
+                <label><i class="fa-solid fa-database"></i> SQL</label>
+                <select name="sql" required>
+                    <option value="">-- Select --</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                </select>
+            </div>
+
+            <div>
+                <label><i class="fa-brands fa-java"></i> Java</label>
+                <select name="java" required>
+                    <option value="">-- Select --</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                </select>
+            </div>
+
+            <div>
+                <label><i class="fa-solid fa-cloud"></i> Azure</label>
+                <select name="azure" required>
+                    <option value="">-- Select --</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                </select>
+            </div>
+
+            <div>
+                <label><i class="fa-solid fa-brain"></i> Machine Learning</label>
+                <select name="ml" required>
+                    <option value="">-- Select --</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                </select>
+            </div>
+
+            <div>
+                <label><i class="fa-solid fa-lightbulb"></i> Area of Interest</label>
+                <select name="interest" required>
+                    <option value="">-- Select --</option>
+                    <option>Data</option>
+                    <option>Web Development</option>
+                    <option>Software Development</option>
+                    <option>Artificial Intelligence</option>
+                    <option>Cloud Computing</option>
+                    <option>Cyber Security</option>
+                </select>
+            </div>
+
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i> Predict Career
+            </button>
+
+        </div>
+    </form>
+
+    <!-- 🎯 RESULT -->
+    <div class="result">
+        <h3 class="result-title">
+            <i class="fa-solid fa-briefcase"></i> Recommended Career
+        </h3>
+
+        {% if result %}
+            <p class="career-text">{{ result }}</p>
+        {% else %}
+            <div class="career-icon">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+
+<!-- 🌗 THEME SCRIPT -->
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("light");
+    const btn = document.querySelector(".theme-toggle");
+    btn.textContent = document.body.classList.contains("light") ? "☀️" : "🌙";
+}
+</script>
+
+</body>
+</html>

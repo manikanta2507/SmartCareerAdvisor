@@ -1,0 +1,48 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Verify OTP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/auth.css">
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="auth-right">
+        <h2>OTP Verification</h2>
+        <p class="auth-sub">
+            OTP sent to your mobile<br>
+            <span id="timer"></span>
+        </p>
+
+        <form method="POST" action="/verify_otp">
+            <label>Enter OTP</label>
+            <input type="text" name="otp" required>
+
+            <button type="submit">Verify OTP</button>
+        </form>
+
+        <form method="POST" action="/resend_otp">
+            <button type="submit" class="link-btn">Resend OTP</button>
+        </form>
+    </div>
+</div>
+
+<script>
+let timeLeft = 300;
+const timer = document.getElementById("timer");
+
+const interval = setInterval(() => {
+    let min = Math.floor(timeLeft / 60);
+    let sec = timeLeft % 60;
+    timer.innerText = `OTP expires in ${min}:${sec < 10 ? '0'+sec : sec}`;
+    timeLeft--;
+    if (timeLeft < 0) {
+        clearInterval(interval);
+        timer.innerText = "OTP expired. Please resend.";
+    }
+}, 1000);
+</script>
+
+</body>
+</html> -->

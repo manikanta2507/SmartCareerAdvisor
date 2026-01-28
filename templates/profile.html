@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile | Smart Career Advisor</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="profile-wrapper">
+
+    <div class="profile-header">
+        <h2><i class="fa-solid fa-user"></i> User Dashboard</h2>
+        <a href="{{ url_for('home') }}" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i> Back
+        </a>
+    </div>
+
+    <div class="profile-card">
+        <h3><i class="fa-solid fa-id-badge"></i> Basic Details</h3>
+
+        <form method="POST" action="{{ url_for('update_profile') }}" class="edit-form">
+            <label>Username</label>
+            <input type="text" value="{{ user }}" disabled>
+
+            <label>Email</label>
+            <input type="email" name="email" value="{{ email }}" required><br><br>
+
+            <label>Mobile</label>
+            <input type="text" name="mobile" value="{{ mobile }}" required>
+
+            <label>Date of Birth</label>
+            <input type="date" name="dob" value="{{ dob }}"><br><br>
+
+            <label>Gender</label>
+            <select name="gender">
+                <option value="">-- Select --</option>
+                <option value="Male" {% if gender=="Male" %}selected{% endif %}>Male</option>
+                <option value="Female" {% if gender=="Female" %}selected{% endif %}>Female</option>
+                <option value="Other" {% if gender=="Other" %}selected{% endif %}>Other</option>
+            </select>
+
+            <button type="submit" class="save-btn">
+                <i class="fa-solid fa-floppy-disk"></i> Save Profile
+            </button>
+        </form>
+    </div>
+
+    {% if profile %}
+
+    <div class="profile-card">
+        <h3><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+        <p>{{ profile.education }}</p>
+    </div>
+
+    <div class="profile-card">
+        <h3><i class="fa-solid fa-screwdriver-wrench"></i> Skills</h3>
+
+        <div class="skill-grid">
+            <span>Python: {{ profile.python }}</span>
+            <span>SQL: {{ profile.sql }}</span>
+            <span>Java: {{ profile.java }}</span>
+            <span>Azure: {{ profile.azure }}</span>
+            <span>ML: {{ profile.ml }}</span>
+
+            {% for s in profile.extra_skills %}
+                <span class="extra-skill">{{ s }}</span>
+            {% endfor %}
+        </div>
+
+        <form method="POST" action="{{ url_for('add_skill') }}" class="add-skill-form">
+            <input type="text" name="skill" placeholder="Add new skill (eg: React)" required>
+            <button type="submit">
+                <i class="fa-solid fa-plus"></i> Add
+            </button>
+        </form>
+    </div>
+
+    <div class="profile-card">
+        <h3><i class="fa-solid fa-lightbulb"></i> Interest Area</h3>
+        <p>{{ profile.interest }}</p>
+    </div>
+
+    <div class="profile-card career-card">
+        <h3><i class="fa-solid fa-briefcase"></i> Recommended Career</h3>
+        <p class="career-highlight">{{ profile.career }}</p>
+    </div>
+
+    {% else %}
+    <div class="profile-card">
+        <p>No prediction data available.</p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

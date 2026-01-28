@@ -1,0 +1,299 @@
+/* ========== RESET ========== */
+* {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ========== BODY (DARK DEFAULT) ========== */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1d2671, #c33764);
+}
+
+/* ========== MAIN CONTAINER (WEBSITE) ========== */
+.card {
+    position: relative;
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(16px);
+    border-radius: 22px;
+    padding: 40px 60px;
+    box-shadow: 0 25px 40px rgba(0, 0, 0, 0.35);
+    color: #fff;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* ========== TOP ACTIONS ========== */
+.top-actions {
+    position: absolute;
+    top: 18px;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.left-actions {
+    display: flex;
+    gap: 18px;
+}
+
+.logout-btn,
+.profile-btn {
+    color: #ffd369;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+/* Theme Toggle */
+.theme-toggle {
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    border-radius: 50%;
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* ========== HEADER TEXT ========== */
+.card h1 {
+    text-align: center;
+    font-weight: 600;
+    font-size: 34px;
+    margin-top: 20px;
+}
+
+.card h1 i {
+    color: #ffd369;
+    margin-right: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 16px;
+    color: #f1f1f1;
+    margin-bottom: 34px;
+}
+
+/* ========== FORM GRID ========== */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 36px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+}
+
+label i {
+    margin-right: 6px;
+    color: #ffd369;
+}
+
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: none;
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+}
+
+select:focus {
+    outline: 2px solid #ffd369;
+}
+
+/* Submit */
+button[type="submit"] {
+    grid-column: span 2;
+    margin-top: 26px;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ffd369, #ff9f1c);
+    color: #333;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ========== RESULT ========== */
+.result {
+    margin-top: 36px;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 22px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.result-title {
+    font-size: 18px;
+    color: #ffd369;
+}
+
+.career-text {
+    font-size: 24px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.career-icon {
+    font-size: 42px;
+    margin-top: 10px;
+    color: #ffd369;
+}
+
+/* ========== PROFILE DASHBOARD ========== */
+.profile-wrapper {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    color: #fff;
+}
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.profile-header h2 {
+    font-size: 28px;
+}
+
+.back-btn {
+    color: #ffd369;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.profile-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(14px);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.profile-card h3 {
+    margin-bottom: 12px;
+    color: #ffd369;
+}
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+}
+
+.skill-grid span {
+    background: rgba(0,0,0,0.35);
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.extra-skill {
+    border: 1px dashed #ffd369;
+}
+
+/* ADD SKILL FORM */
+.add-skill-form {
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+}
+
+.add-skill-form input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+.add-skill-form button {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #ffd369, #ff9f1c);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Career */
+.career-card {
+    border: 2px solid #ffd369;
+}
+
+.career-highlight {
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffd369;
+}
+
+/* ========== LIGHT MODE ========== */
+body.light {
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+}
+
+body.light .card,
+body.light .profile-card {
+    background: #ffffff;
+    color: #333;
+}
+
+body.light label,
+body.light .subtitle {
+    color: #444;
+}
+
+body.light .skill-grid span {
+    background: #eef1ff;
+}
+
+body.light .career-highlight {
+    color: #667eea;
+}
+
+body.light .logout-btn,
+body.light .profile-btn,
+body.light .back-btn {
+    color: #333;
+}
+
+/* ========== ANIMATION ========== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========== MOBILE ========== */
+@media (max-width: 768px) {
+    .card {
+        padding: 28px 22px;
+        margin: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    button[type="submit"] {
+        grid-column: span 1;
+    }
+}
